@@ -22,7 +22,7 @@
         # 🔥 Use nixpkgs rustPlatform for CACHED builds! 💖
         commonBuildInputs = with pkgs; [
           openssl
-        ] ++ pkgs.lib.optionals pkgs.stdenv.isDarwin [
+        ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
           pkgs.darwin.apple_sdk.frameworks.Security
           pkgs.darwin.apple_sdk.frameworks.SystemConfiguration
         ];
@@ -236,7 +236,7 @@
 
             package = lib.mkOption {
               type = lib.types.package;
-              default = self.packages.${pkgs.system}.server;
+              default = self.packages.${pkgs.stdenv.hostPlatform.system}.server;
               description = "v1bectl server package to use";
             };
 
@@ -314,7 +314,7 @@
       nixosModules.web = { config, lib, pkgs, ... }:
         let
           cfg = config.services.v1bectl-web;
-          webPkg = self.packages.${pkgs.system}.web;
+          webPkg = self.packages.${pkgs.stdenv.hostPlatform.system}.web;
         in
         {
           options.services.v1bectl-web = {
@@ -406,11 +406,11 @@
 
       # 🔥 OVERLAY 💖
       overlays.default = final: prev: {
-        v1bectl_server = self.packages.${prev.system}.server;
-        v1bectl_tui = self.packages.${prev.system}.tui;
-        v1bectl_cli = self.packages.${prev.system}.cli;
-        v1bectl_web = self.packages.${prev.system}.web;
-        v1bectl_widget = self.packages.${prev.system}.widget;
+        v1bectl_server = self.packages.${prev.stdenv.hostPlatform.system}.server;
+        v1bectl_tui = self.packages.${prev.stdenv.hostPlatform.system}.tui;
+        v1bectl_cli = self.packages.${prev.stdenv.hostPlatform.system}.cli;
+        v1bectl_web = self.packages.${prev.stdenv.hostPlatform.system}.web;
+        v1bectl_widget = self.packages.${prev.stdenv.hostPlatform.system}.widget;
       };
     };
 }
