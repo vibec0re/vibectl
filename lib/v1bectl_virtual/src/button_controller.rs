@@ -932,7 +932,7 @@ mod tests {
             device_id: "other".to_string(),
             ..click()
         };
-        assert!(runs(&controller, &other).is_empty());
+        assert_eq!(runs(&controller, &other).len(), 0);
         assert_eq!(echo_press_and_release(&controller), ECHO_RUNS);
     }
 

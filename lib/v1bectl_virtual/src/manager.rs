@@ -282,11 +282,10 @@ impl VirtualDeviceManager {
         let mut seen: HashSet<DeviceId> = keys.iter().cloned().collect();
         let mut next = devices
             .get(device_id)
-            .map(|device| match new_state {
+            .map_or_default(|device| match new_state {
                 Some(state) => device.writes_to(state),
                 None => device.output_devices(),
-            })
-            .unwrap_or_default();
+            });
         while let Some(id) = next.pop() {
             if !seen.insert(id.clone()) {
                 continue;
@@ -3996,7 +3995,7 @@ mod tests {
             .remove_virtual_device(&"ctrl_stale".to_string())
             .await
             .expect("remove");
-        assert!(manager.shared_buttons().await.is_empty());
+        assert_eq!(manager.shared_buttons().await.len(), 0);
     }
 
     /// #16: adding a virtual device announces it with `DeviceAdded`, and

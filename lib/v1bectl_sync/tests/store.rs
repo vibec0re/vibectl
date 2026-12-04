@@ -120,7 +120,7 @@ async fn list_devices_by_type_filters_to_matching_type_only() {
     assert_eq!(switches[0].device_id, "switch-1");
 
     let sensors = store.list_devices_by_type(&DeviceType::Sensor).await;
-    assert!(sensors.is_empty());
+    assert_eq!(sensors.len(), 0);
 }
 
 #[tokio::test]
@@ -159,7 +159,7 @@ async fn list_devices_by_group_filters_to_matching_group_only() {
     kitchen_ids.sort();
     assert_eq!(kitchen_ids, vec!["light-1", "light-3"]);
 
-    assert!(store.list_devices_by_group("nonexistent").await.is_empty());
+    assert_eq!(store.list_devices_by_group("nonexistent").await.len(), 0);
 }
 
 // ---------------------------------------------------------------------
