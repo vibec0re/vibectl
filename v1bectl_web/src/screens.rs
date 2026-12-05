@@ -739,8 +739,8 @@ screen "test" {
     #[test]
     fn test_parse_default_config() {
         let screens = parse_screens(default_config()).unwrap();
-        assert!(!screens.is_empty());
-        assert!(!screens[0].groups.is_empty());
+        assert_ne!(screens.len(), 0);
+        assert_ne!(screens[0].groups.len(), 0);
     }
 
     #[test]
@@ -820,7 +820,7 @@ screen "my-screen" {
     fn test_empty_config() {
         let kdl = "";
         let screens = parse_screens(kdl).unwrap();
-        assert!(screens.is_empty());
+        assert_eq!(screens.len(), 0);
     }
 
     #[test]
@@ -830,6 +830,6 @@ screen "my-screen" {
 // Another comment
 ";
         let screens = parse_screens(kdl).unwrap();
-        assert!(screens.is_empty());
+        assert_eq!(screens.len(), 0);
     }
 }
